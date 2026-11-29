@@ -1,0 +1,52 @@
+name: Docs
+
+# Build trang tài liệu tĩnh (mdBook) từ docs/*.md.
+#
+# CHỈ build, chưa deploy: muốn đưa site lên đâu thì thêm bước upload sau bước build,
+# không cần sửa gì khác trong workflow này.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "book.toml"
+      - "scripts/**"
+      - ".github/workflows/docs.yml"
+  pull_request:
+    paths:
+      - "docs/**"
+      - "book.toml"
+      - "scripts/**"
+      - ".github/workflows/docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install mdBook
+        uses: taiki-e/install-action@v2
+        with:
+          tool: mdbook@0.5.4
+
+      - name: Ghi trang "Đã biết" từ GitHub Issues
+        run: ./scripts/gen-known-issues.sh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build
+        run: mdbook build
+
+      - name: Upload site
+        uses: actions/upload-artifact@v4
+        with:
+          name: docs-site
+          path: book/
+          retention-days: 14

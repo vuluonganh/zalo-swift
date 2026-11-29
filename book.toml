@@ -1,0 +1,18 @@
+[book]
+title = "Zalo Swift"
+description = "Tài liệu người dùng Zalo Swift — Zalo desktop client viết bằng Rust"
+authors = ["CTDOTEAM"]
+language = "vi"
+src = "docs"
+
+[build]
+build-dir = "book"
+
+[output.html]
+default-theme = "dark"
+site-url = "/docs/"
+git-repository-url = "https://github.com/vuluonganh/zalo-swift"
+edit-url-template = "https://github.com/vuluonganh/zalo-swift/edit/main/docs/{path}"
+
+[output.html.search]
+enable = true
